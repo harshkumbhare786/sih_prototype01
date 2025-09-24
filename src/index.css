@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ocean Hazard Platform Design System - Maritime Theme */
+
+@layer base {
+  :root {
+    /* Ocean Color Palette */
+    --background: 210 25% 98%;
+    --foreground: 210 15% 20%;
+
+    --card: 210 20% 99%;
+    --card-foreground: 210 15% 20%;
+
+    --popover: 210 20% 99%;
+    --popover-foreground: 210 15% 20%;
+
+    /* Deep Ocean Primary */
+    --primary: 210 85% 25%;
+    --primary-foreground: 210 20% 98%;
+    --primary-glow: 210 75% 35%;
+
+    /* Aqua Secondary */
+    --secondary: 185 60% 45%;
+    --secondary-foreground: 210 20% 98%;
+
+    /* Light Ocean Muted */
+    --muted: 210 25% 95%;
+    --muted-foreground: 210 15% 50%;
+
+    /* Safety Green Accent */
+    --accent: 150 75% 45%;
+    --accent-foreground: 210 20% 98%;
+
+    /* Coral Alert */
+    --destructive: 15 85% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    /* Warning Amber */
+    --warning: 45 85% 55%;
+    --warning-foreground: 210 20% 98%;
+
+    /* Success Green */
+    --success: 150 75% 45%;
+    --success-foreground: 210 20% 98%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 92%;
+    --ring: 210 85% 25%;
+
+    --radius: 0.75rem;
+
+    /* Ocean Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(210, 85%, 25%), hsl(185, 60%, 45%));
+    --gradient-wave: linear-gradient(90deg, hsl(185, 60%, 45%), hsl(210, 85%, 25%), hsl(185, 60%, 45%));
+    --gradient-surface: linear-gradient(180deg, hsl(210, 25%, 98%), hsl(210, 20%, 95%));
+    --gradient-alert: linear-gradient(135deg, hsl(15, 85%, 55%), hsl(45, 85%, 55%));
+
+    /* Shadows */
+    --shadow-ocean: 0 10px 40px -10px hsl(210, 85%, 25% / 0.3);
+    --shadow-wave: 0 8px 32px -8px hsl(185, 60%, 45% / 0.25);
+    --shadow-card: 0 4px 24px -4px hsl(210, 15%, 20% / 0.1);
+
+    /* Animations */
+    --transition-wave: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar Variables */
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Ocean Theme */
+    --background: 210 35% 8%;
+    --foreground: 210 25% 95%;
+
+    --card: 210 30% 10%;
+    --card-foreground: 210 25% 95%;
+
+    --popover: 210 30% 10%;
+    --popover-foreground: 210 25% 95%;
+
+    --primary: 185 60% 55%;
+    --primary-foreground: 210 30% 10%;
+    --primary-glow: 185 70% 65%;
+
+    --secondary: 210 85% 35%;
+    --secondary-foreground: 210 25% 95%;
+
+    --muted: 210 25% 15%;
+    --muted-foreground: 210 15% 65%;
+
+    --accent: 150 75% 55%;
+    --accent-foreground: 210 30% 10%;
+
+    --destructive: 15 85% 65%;
+    --destructive-foreground: 210 30% 10%;
+
+    --warning: 45 85% 65%;
+    --warning-foreground: 210 30% 10%;
+
+    --success: 150 75% 55%;
+    --success-foreground: 210 30% 10%;
+
+    --border: 210 25% 20%;
+    --input: 210 25% 15%;
+    --ring: 185 60% 55%;
+
+    /* Dark Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(210, 85%, 35%), hsl(185, 60%, 55%));
+    --gradient-wave: linear-gradient(90deg, hsl(185, 60%, 55%), hsl(210, 85%, 35%), hsl(185, 60%, 55%));
+    --gradient-surface: linear-gradient(180deg, hsl(210, 35%, 8%), hsl(210, 30%, 12%));
+    --gradient-alert: linear-gradient(135deg, hsl(15, 85%, 65%), hsl(45, 85%, 65%));
+
+    /* Sidebar Variables */
+    --sidebar-background: 210 30% 10%;
+    --sidebar-foreground: 210 25% 95%;
+    --sidebar-primary: 185 60% 55%;
+    --sidebar-primary-foreground: 210 30% 10%;
+    --sidebar-accent: 210 25% 15%;
+    --sidebar-accent-foreground: 210 25% 95%;
+    --sidebar-border: 210 25% 20%;
+    --sidebar-ring: 185 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Ocean Wave Animation */
+  .wave-animation {
+    background: var(--gradient-wave);
+    background-size: 200% 100%;
+    animation: wave-flow 4s ease-in-out infinite;
+  }
+
+  /* Gradient Utilities */
+  .gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+
+  .gradient-surface {
+    background: var(--gradient-surface);
+  }
+
+  .gradient-alert {
+    background: var(--gradient-alert);
+  }
+
+  /* Shadow Utilities */
+  .shadow-ocean {
+    box-shadow: var(--shadow-ocean);
+  }
+
+  .shadow-wave {
+    box-shadow: var(--shadow-wave);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Interactive Elements */
+  .ocean-glow {
+    transition: var(--transition-smooth);
+  }
+
+  .ocean-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--primary-glow) / 0.4);
+  }
+
+  /* Emergency Alert Pulse */
+  .alert-pulse {
+    animation: alert-pulse 2s ease-in-out infinite;
+  }
+
+  /* Map Marker Bounce */
+  .marker-bounce {
+    animation: marker-bounce 1.5s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* Transition Utilities */
+  .transition-wave {
+    transition: var(--transition-wave);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  /* Custom Keyframes */
+  @keyframes wave-flow {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes alert-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes marker-bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes float-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-float-up {
+    animation: float-up 0.6s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.8s ease-out;
+  }
+}
